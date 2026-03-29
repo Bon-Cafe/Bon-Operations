@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bon Cafe | Internal Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0c0a09; /* Deep Black/Brown */
+            color: #F5F5DC; /* Beige */
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .orange-gradient {
+            background: linear-gradient(135deg, #4B3832 0%, #FF8C42 100%);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .orange-gradient:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 140, 66, 0.3);
+        }
+        .input-field {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #4B3832;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            width: 100%;
+        }
+        .hidden { display: none; }
+        .page-transition {
+            animation: fadeIn 0.5s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Login Section -->
+    <div id="login-page" class="flex items-center justify-center min-h-screen px-4">
+        <div class="glass-card p-8 rounded-2xl w-full max-w-md shadow-2xl">
+            <div class="text-center mb-8">
+                <h1 class="text-4xl font-bold text-[#FF8C42]">Bon Cafe</h1>
+                <p class="text-gray-400 mt-2">Management Portal</p>
+            </div>
+            <form id="login-form" class="space-y-6">
+                <div>
+                    <label class="block text-sm mb-2">Username</label>
+                    <input type="text" id="username" class="input-field focus:outline-none focus:border-[#FF8C42]" placeholder="Admin" required>
+                </div>
+                <div>
+                    <label class="block text-sm mb-2">Password</label>
+                    <input type="password" id="password" class="input-field focus:outline-none focus:border-[#FF8C42]" placeholder="••••" required>
+                </div>
+                <button type="submit" class="w-full bg-[#FF8C42] text-black font-bold py-3 rounded-lg hover:bg-[#e67e3a] transition-colors">
+                    Login
+                </button>
+                <div class="text-center">
+                    <a href="#" class="text-sm text-[#FF8C42] hover:underline">Create Account / Sign up</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard Section -->
+    <div id="dashboard-page" class="hidden min-h-screen flex flex-col page-transition">
+        <!-- Header -->
+        <header class="p-6 flex justify-between items-center border-b border-[#4B3832]">
+            <h2 class="text-2xl font-bold text-[#FF8C42]">Bon Cafe Dashboard</h2>
+            <button onclick="logout()" class="text-sm text-gray-400 hover:text-white">Logout</button>
+        </header>
+
+        <!-- Category Grid -->
+        <main class="flex-grow p-6">
+            <p class="mb-8 text-gray-300">Welcome back, Admin. Select a department:</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Operations -->
+                <div onclick="openDept('Operations Management')" class="orange-gradient p-6 rounded-2xl cursor-pointer flex flex-col items-center text-center">
+                    <i data-lucide="briefcase" class="w-12 h-12 mb-4 text-white"></i>
+                    <h3 class="text-xl font-bold text-white">Operations</h3>
+                </div>
+
+                <!-- Maintenance -->
+                <div onclick="openDept('Maintenance')" class="orange-gradient p-6 rounded-2xl cursor-pointer flex flex-col items-center text-center">
+                    <i data-lucide="wrench" class="w-12 h-12 mb-4 text-white"></i>
+                    <h3 class="text-xl font-bold text-white">Maintenance</h3>
+                </div>
+
+                <!-- Advertising -->
+                <div onclick="openDept('Advertising')" class="orange-gradient p-6 rounded-2xl cursor-pointer flex flex-col items-center text-center">
+                    <i data-lucide="megaphone" class="w-12 h-12 mb-4 text-white"></i>
+                    <h3 class="text-xl font-bold text-white">Advertising</h3>
+                </div>
+
+                <!-- Barista -->
+                <div onclick="openDept('Barista Employees')" class="orange-gradient p-6 rounded-2xl cursor-pointer flex flex-col items-center text-center">
+                    <i data-lucide="coffee" class="w-12 h-12 mb-4 text-white"></i>
+                    <h3 class="text-xl font-bold text-white">Barista Portal</h3>
+                </div>
+
+                <!-- Menu -->
+                <div onclick="openDept('Menu Management')" class="orange-gradient p-6 rounded-2xl cursor-pointer flex flex-col items-center text-center">
+                    <i data-lucide="book-open" class="w-12 h-12 mb-4 text-white"></i>
+                    <h3 class="text-xl font-bold text-white">Menu</h3>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Form Section -->
+    <div id="form-page" class="hidden min-h-screen p-6 page-transition">
+        <button onclick="goBack()" class="flex items-center text-[#FF8C42] mb-6">
+            <i data-lucide="arrow-left" class="mr-2"></i> Back to Dashboard
+        </button>
+        
+        <div class="glass-card p-8 rounded-2xl max-w-2xl mx-auto">
+            <h2 id="dept-title" class="text-3xl font-bold mb-6 text-[#FF8C42]"></h2>
+            <form id="data-form" class="space-y-4">
+                <input type="hidden" id="current-dept">
+                <div>
+                    <label class="block text-sm mb-1 text-gray-400">Task / Update Title</label>
+                    <input type="text" id="entry-title" class="input-field" placeholder="Enter details..." required>
+                </div>
+                <div>
+                    <label class="block text-sm mb-1 text-gray-400">Notes</label>
+                    <textarea id="entry-notes" class="input-field h-32" placeholder="Describe the update..."></textarea>
+                </div>
+                <button type="submit" id="submit-btn" class="w-full bg-[#4B3832] border border-[#FF8C42] text-[#FF8C42] font-bold py-3 rounded-lg hover:bg-[#FF8C42] hover:text-black transition-all">
+                    Save to Cloud
+                </button>
+            </form>
+            <div id="status-msg" class="mt-4 text-center hidden"></div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // 1. Authentication Logic
+        const loginForm = document.getElementById('login-form');
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+
+            if(user === 'Admin' && pass === '1234') {
+                showPage('dashboard-page');
+            } else {
+                alert('Invalid Credentials! (Try Admin / 1234)');
+            }
+        });
+
+        // 2. Navigation Logic
+        function showPage(pageId) {
+            document.getElementById('login-page').classList.add('hidden');
+            document.getElementById('dashboard-page').classList.add('hidden');
+            document.getElementById('form-page').classList.add('hidden');
+            document.getElementById(pageId).classList.remove('hidden');
+        }
+
+        function openDept(deptName) {
+            document.getElementById('dept-title').innerText = deptName;
+            document.getElementById('current-dept').value = deptName;
+            showPage('form-page');
+        }
+
+        function goBack() {
+            showPage('dashboard-page');
+        }
+
+        function logout() {
+            showPage('login-page');
+            loginForm.reset();
+        }
+
+        // 3. Google Sheets Integration Logic
+        // Replace this with your Google Web App URL after Phase 2
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwMgYQ-zTdfxt_Ci3CkNjCNhonwZNtB_62Njnw7sy6HDzMw2H4rqLrzFVXhyeY_cx9q/exec';
+
+        document.getElementById('data-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const btn = document.getElementById('submit-btn');
+            const status = document.getElementById('status-msg');
+            
+            btn.innerText = "Saving...";
+            btn.disabled = true;
+
+            const data = {
+                timestamp: new Date().toLocaleString(),
+                department: document.getElementById('current-dept').value,
+                title: document.getElementById('entry-title').value,
+                notes: document.getElementById('entry-notes').value
+            };
+
+            // Use fetch with 'no-cors' for Google Apps Script
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                cache: 'no-cache',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            }).then(() => {
+                btn.innerText = "Saved!";
+                status.innerText = "Successfully saved to Google Sheets!";
+                status.classList.remove('hidden', 'text-red-500');
+                status.classList.add('text-green-500');
+                
+                setTimeout(() => {
+                    btn.innerText = "Save to Cloud";
+                    btn.disabled = false;
+                    document.getElementById('data-form').reset();
+                    status.classList.add('hidden');
+                }, 3000);
+            }).catch(err => {
+                status.innerText = "Error connecting to server.";
+                status.classList.remove('hidden');
+                status.classList.add('text-red-500');
+                btn.disabled = false;
+            });
+        });
+    </script>
+</body>
+</html>
